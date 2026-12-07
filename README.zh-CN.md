@@ -10,7 +10,7 @@
 
 预构建包可以从以下两个来源获取：
 
-**1. [GitHub Releases](https://github.com/hqzing/ohos-node/releases)**
+**1. [GitHub Releases](https://github.com/ohos-node/ohos-node/releases)**
 
 **2. [分发源](https://ohos-node.com/dist)** — 自托管的 Node.js 分发源，与 [nodejs.org/dist](https://nodejs.org/dist) 兼容。
 

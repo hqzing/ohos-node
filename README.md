@@ -10,7 +10,7 @@ This project builds Node.js for the OpenHarmony platform and releases pre-built 
 
 Pre-built packages are available from two sources:
 
-**1. [GitHub Releases](https://github.com/hqzing/ohos-node/releases)**
+**1. [GitHub Releases](https://github.com/ohos-node/ohos-node/releases)**
 
 **2. [Dist source](https://ohos-node.com/dist)** — a self-hosted Node.js dist source compatible with [nodejs.org/dist](https://nodejs.org/dist).
 
