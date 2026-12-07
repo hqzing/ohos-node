@@ -7,3 +7,7 @@ llvm-19
 node
 *.swp
 .dist-out/
+
+node-*-openharmony-x64
+sdk-native
+*.tar.xz

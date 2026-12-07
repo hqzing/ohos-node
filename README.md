@@ -4,7 +4,7 @@
 
 # ohos-node
 
-This project build Node.js for the OpenHarmony platform and releases pre-built packages.
+This project builds Node.js for the OpenHarmony platform and releases pre-built packages.
 
 ## Get Pre-built Packages
 
@@ -21,8 +21,8 @@ Pre-built packages are available from two sources:
 Extract the tarball and add the `bin` directory to `PATH`:
 
 ```sh
-tar -zxf node-v26.7.0-openharmony-arm64.tar.gz
-export PATH=$PATH:$(realpath node-v26.7.0-openharmony-arm64/bin)
+tar -zxf node-v26.13.1-openharmony-arm64.tar.gz
+export PATH=$PATH:$(realpath node-v26.13.1-openharmony-arm64/bin)
 
 # You can now use the 'node' command.
 ```
@@ -33,7 +33,7 @@ Install nvm / fnm via [Harmonybrew](https://atomgit.com/Harmonybrew), then confi
 
 ```sh
 # nvm
-NVM_NODEJS_ORG_MIRROR=https://ohos-node.com/dist nvm install v26.7.0
+NVM_NODEJS_ORG_MIRROR=https://ohos-node.com/dist nvm install v26.13.1
 # fnm
 FNM_NODE_DIST_MIRROR=https://ohos-node.com/dist fnm install 26
 ```
@@ -47,16 +47,30 @@ You need a Linux x64 host to cross-compile Node.js with the supplied `build.sh`.
 Example on Ubuntu 24.04 x64:
 ```sh
 sudo apt-get update && sudo apt-get install -y build-essential unzip jq
-./build.sh v26.7.0
+
+# arm64
+./build.sh v26.13.1 arm64
+
+# x64
+# ./build.sh v26.13.1 x64
 ```
 
 > Ubuntu 26.04 is not supported.
 
 **2. CI Build**
 
-If you are familiar with GitHub Actions, reuse the workflow file in this repo to build on GitHub’s runners, and no local environment required.
+If you are familiar with GitHub Actions, you can reuse the workflow in this repository to build on GitHub-hosted runners.
+
+In that case, GitHub provides the build machines, so you do not need to prepare a local build environment.
 
 Steps for your own builds:
 1. Fork this repo.
 2. Enable workflow under the “Actions” tab.
-3. Push commits or create a release to trigger the workflow.
+3. Run the workflow manually with a release tag (e.g. `v26.13.1`). It builds both `arm64` and `x64`, smoke-tests each artifact in DockerHarmony on the matching GitHub runner, and creates the matching GitHub Release. Manual `main` builds only produce artifacts.
+4. The workflow also has a scheduled job that builds `main` every day and keeps the artifacts for a week.
+
+## License
+
+The build scripts in this repository are 0BSD licensed.
+
+Each tarball includes `LICENSE`, the Node.js upstream license with the notices for its bundled third-party components (OpenSSL, ICU, V8, etc.).
