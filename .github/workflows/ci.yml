@@ -121,6 +121,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && needs.prepare.outputs.version != 'main'
     runs-on: ubuntu-24.04
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
       - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
